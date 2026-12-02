@@ -6,7 +6,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,8 +33,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -161,7 +158,10 @@ fun CruiseWatchWearApp(
 
     BackHandler(enabled = selectedCruiseId != null) { selectedCruiseId = null }
 
-    WatchBackground {
+    // Wear App Quality WO-V13: every Wear surface sits on a pure black
+    // background. No full-screen background art — the theme background
+    // (CruiseWatchWearColors.background = Color.Black) is the only backdrop.
+    Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
         when {
             selectedCruiseId != null -> CruiseDetailScreen(
                 cruiseId = selectedCruiseId!!,
@@ -201,21 +201,6 @@ fun CruiseWatchWearApp(
                     )
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun WatchBackground(content: @Composable () -> Unit) {
-    Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.watch_background),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(),
-        )
-        Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f))) {
-            content()
         }
     }
 }

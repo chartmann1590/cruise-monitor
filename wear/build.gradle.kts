@@ -33,8 +33,8 @@ android {
         // just per track/form-factor — a +1000 offset from the phone app's versionCode
         // (app/build.gradle.kts) guarantees the wear and phone artifacts never collide,
         // without having to hand-coordinate two counters on every release.
-        versionCode = 1016
-        versionName = "0.5.1"
+        versionCode = 1017
+        versionName = "0.5.2"
     }
 
     signingConfigs {
