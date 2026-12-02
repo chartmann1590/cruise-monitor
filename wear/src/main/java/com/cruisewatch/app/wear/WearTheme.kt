@@ -14,7 +14,10 @@ val CruiseWatchWearColors = Colors(
     secondary = Coral,
     secondaryVariant = Color(0xFFB8442E),
     error = Color(0xFFFF8A80),
-    background = Color(0xFF00121F),
+    // WO-V13: Wear backgrounds must be pure black (#000000) — OLED power and
+    // the Wear App Quality guideline. Component surfaces (chips/cards) keep
+    // their dark tints; only the screen background is black.
+    background = Color.Black,
     surface = Color(0xFF0C2333),
     onPrimary = Color.Black,
     onSecondary = Color.White,
